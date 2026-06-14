@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Montador de Móveis Profissional</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0f172a; /* Azul escuro profissional */
+            --accent: #eab308;  /* Amarelo/Ouro para botões e detalhes (lembra ferramentas) */
+            --text-dark: #334155;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- MENU DE NAVEGAÇÃO --- */
+        header {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+
+        /* --- SECTION HERO (INÍCIO) --- */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1qMmkait5DNrM1MpyxqIJQxNlInFwJ7erMg&s') no-repeat center center/cover;
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #facc15;
+        }
+
+        /* --- ESTILIZAÇÃO PADRÃO DAS SEÇÕES --- */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SEÇÃO SOBRE --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* --- SEÇÃO SERVIÇOS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--accent);
+            text-align: center;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* --- SEÇÃO PORTFÓLIO (GALERIA) --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 1rem;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* --- SEÇÃO CONTATO / FOOTER --- */
+        .contact {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .contact p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        footer {
+            background-color: #090d16;
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE ADICIONAL PARA CELULARES --- */
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">ASK<span>Montador</span></div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Montagem de Móveis com Qualidade e Rapidez</h1>
+            <p>Deixe seus móveis nas mãos de quem entende do assunto. Atendimento residencial e corporativo com ferramentas profissionais.</p>
+            <a href="https://wa.me/5500999999999?text=Olá,%20gostaria de um orçamento para montagem." target="_blank" class="btn">Solicitar Orçamento Grátis</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="about-content">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Compromisso e Confiança</h2>
+                <p>Sou especialista na montagem e desmontagem de móveis convencionais e corporativos. Trabalho com pontualidade, organização e trago todas as ferramentas necessárias para garantir o perfeito ajuste e alinhamento das suas peças.</p>
+                <br>
+                <p>Seja um guarda-roupa complexo, armários de cozinha ou móveis de escritório, seu investimento estará seguro.</p>
+            </div>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1qMmkait5DNrM1MpyxqIJQxNlInFwJ7erMg&s" alt="Ferramentas de montagem" style="border-radius: 8px; width: 100%; height: 300px; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2 class="section-title">O Que Eu Faço</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Montagem de Novos</h3>
+                <p>Montagem de móveis comprados na internet ou em lojas físicas (guarda-roupas, camas, painéis, cozinhas).</p>
+            </div>
+            <div class="service-card">
+                <h3>Desmontagem e Mudança</h3>
+                <p>Desmonto com cuidado para não danificar o material e monto novamente no seu novo endereço.</p>
+            </div>
+            <div class="service-card">
+                <h3>Reparos e Ajustes</h3>
+                <p>Troca de dobradiças, corrediças de gavetas emperradas, puxadores e reforço de estruturas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Trabalhos Entregues</h2>
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1qMmkait5DNrM1MpyxqIJQxNlInFwJ7erMg&s" alt="Trabalho de Montagem">
+                <div class="portfolio-info">
+                    <h3>Instalação de Painel de TV</h3>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1qMmkait5DNrM1MpyxqIJQxNlInFwJ7erMg&s" alt="Trabalho de Montagem">
+                <div class="portfolio-info">
+                    <h3>Montagem de Guarda-Roupa Casal</h3>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1qMmkait5DNrM1MpyxqIJQxNlInFwJ7erMg&s" alt="Trabalho de Montagem">
+                <div class="portfolio-info text-center">
+                    <h3>Armários de Cozinha Alinhados</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <h2 class="section-title" style="color: var(--white);">Pronto para renovar seu espaço?</h2>
+        <p>Mande uma foto do móvel ou o manual e faça um orçamento rápido pelo WhatsApp.</p>
+        <a href="https://wa.me/5500999999999?text=Olá,%20gostaria de um orçamento para montagem." target="_blank" class="btn">Chamar no WhatsApp</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ASK Montador. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
